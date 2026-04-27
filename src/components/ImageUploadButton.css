@@ -1,0 +1,28 @@
+.image-upload-btn {
+  display: inline-flex;
+}
+
+.upload-trigger {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #949ba4;
+  padding: 8px;
+  border-radius: 50%;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.upload-trigger:hover:not(:disabled) {
+  background: #2a2a4a;
+  color: #00d4ff;
+  transform: scale(1.05);
+}
+
+.upload-trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

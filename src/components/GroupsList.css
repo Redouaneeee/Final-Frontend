@@ -1,0 +1,265 @@
+.groups-list-container {
+  background: #1a1a2e;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.groups-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background: #2a2a3e;
+  border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+}
+
+.groups-header h3 {
+  color: white;
+  font-size: 14px;
+  margin: 0;
+}
+
+.group-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.create-group-btn, .join-group-btn {
+  background: rgba(0, 212, 255, 0.2);
+  border: none;
+  padding: 5px 12px;
+  border-radius: 15px;
+  color: #00d4ff;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.groups-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.group-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.group-item:hover {
+  background: rgba(0, 212, 255, 0.1);
+}
+
+.group-avatar-sm {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #00d4ff, #ff3366);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+}
+
+.group-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: white;
+}
+
+.group-members {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.no-groups {
+  text-align: center;
+  padding: 40px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.hint {
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #2a2a3e;
+  border-radius: 20px;
+  padding: 30px;
+  width: 90%;
+  max-width: 400px;
+  border: 1px solid rgba(0, 212, 255, 0.3);
+}
+
+.modal-content h3 {
+  color: white;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.modal-input {
+  width: 100%;
+  padding: 12px 15px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  border-radius: 10px;
+  color: white;
+  margin-bottom: 15px;
+}
+
+.modal-input:focus {
+  outline: none;
+  border-color: #00d4ff;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.cancel-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+}
+
+.create-btn, .join-btn {
+  background: linear-gradient(135deg, #00d4ff, #ff3366);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+}
+/* Modal Large */
+.modal-large {
+  max-width: 500px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+/* Friend Selection Section */
+.friend-selection-section {
+  margin: 20px 0;
+}
+
+.friend-selection-section label {
+  display: block;
+  color: #00d4ff;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.friends-list-modal {
+  max-height: 250px;
+  overflow-y: auto;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 12px;
+  border: 1px solid rgba(0, 212, 255, 0.2);
+}
+
+.friend-select-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 15px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+}
+
+.friend-select-item:hover {
+  background: rgba(0, 212, 255, 0.1);
+}
+
+.friend-select-item.selected {
+  background: rgba(0, 212, 255, 0.2);
+  border-left: 3px solid #00d4ff;
+}
+
+.friend-select-avatar {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #00d4ff, #ff3366);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: white;
+}
+
+.friend-select-info {
+  flex: 1;
+}
+
+.friend-select-name {
+  font-weight: 500;
+  font-size: 14px;
+  color: white;
+}
+
+.friend-select-status {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.check-mark {
+  width: 24px;
+  height: 24px;
+  background: #00d4ff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.selected-count {
+  margin-top: 10px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: right;
+}
+
+.loading-friends, .no-friends {
+  padding: 20px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 13px;
+}
+
+.modal-hint {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 15px;
+  text-align: center;
+}

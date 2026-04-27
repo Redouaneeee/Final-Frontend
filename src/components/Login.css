@@ -1,0 +1,489 @@
+/* Login.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.login-container {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 20% 30%, #0a0a2a, #050510);
+  position: relative;
+  overflow: hidden;
+  font-family: 'Poppins', 'Segoe UI', 'Orbitron', monospace;
+}
+
+/* Animated Cyber Grid */
+.cyber-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: gridShift 20s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes gridShift {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(50px, 50px); }
+}
+
+/* Glowing Orb */
+.glowing-orb {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(255, 51, 102, 0.3), transparent 70%);
+  border-radius: 50%;
+  top: -250px;
+  right: -250px;
+  filter: blur(60px);
+  animation: orbPulse 8s ease-in-out infinite;
+}
+
+@keyframes orbPulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.2); opacity: 0.8; }
+}
+
+/* Particles */
+.particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #0ff;
+  border-radius: 50%;
+  left: calc(100% * var(--i) / 30);
+  top: 0;
+  animation: fall var(--duration) linear infinite;
+  animation-delay: var(--delay);
+  opacity: 0;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* Login Card */
+.login-card {
+  position: relative;
+  width: 480px;
+  max-width: 90%;
+  background: rgba(10, 10, 30, 0.75);
+  backdrop-filter: blur(20px);
+  border-radius: 30px;
+  padding: 40px 35px;
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 255, 255, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.login-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(0, 255, 255, 0.4);
+}
+
+.card-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(0, 255, 255, 0.15), transparent 70%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.login-card:hover .card-glow {
+  opacity: 1;
+}
+
+/* Logo Section */
+.logo-section {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.gaming-logo {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 15px;
+  animation: logoFloat 3s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.logo-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 15px rgba(255, 51, 102, 0.6));
+  animation: logoGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes logoGlow {
+  from { filter: drop-shadow(0 0 5px #ff3366); }
+  to { filter: drop-shadow(0 0 20px #ffd700); }
+}
+
+.game-title {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  background: linear-gradient(135deg, #fff, #0ff, #ff3366);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-transform: uppercase;
+}
+
+.game-title span {
+  font-weight: 400;
+  background: linear-gradient(135deg, #ff3366, #ffd700);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.tagline {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: rgba(0, 255, 255, 0.7);
+  margin-top: 5px;
+  font-family: monospace;
+}
+
+/* Input Groups */
+.input-group {
+  position: relative;
+  margin-bottom: 35px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 15px 15px 15px 45px;
+  background: rgba(20, 20, 50, 0.6);
+  border: none;
+  border-radius: 15px;
+  font-size: 16px;
+  color: #fff;
+  outline: none;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.input-group label {
+  position: absolute;
+  left: 45px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.input-group input:focus ~ label,
+.input-group input:valid ~ label {
+  top: -10px;
+  left: 15px;
+  font-size: 11px;
+  color: #0ff;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 0 8px;
+  border-radius: 20px;
+}
+
+.input-group input:focus {
+  background: rgba(30, 30, 70, 0.8);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+}
+
+.input-border {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #0ff, #ff3366);
+  transition: width 0.3s ease;
+}
+
+.input-group input:focus ~ .input-border {
+  width: 100%;
+}
+
+.input-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(0, 255, 255, 0.6);
+}
+
+/* Form Options */
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  font-size: 13px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+}
+
+.checkbox-label input {
+  display: none;
+}
+
+.checkbox-custom {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(0, 255, 255, 0.5);
+  border-radius: 4px;
+  background: transparent;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.checkbox-label input:checked + .checkbox-custom {
+  background: #0ff;
+  border-color: #0ff;
+  box-shadow: 0 0 10px #0ff;
+}
+
+.checkbox-label input:checked + .checkbox-custom::after {
+  content: '✓';
+  position: absolute;
+  top: -2px;
+  left: 2px;
+  color: #000;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.forgot-link {
+  color: #ff3366;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.forgot-link:hover {
+  color: #ffd700;
+  text-shadow: 0 0 8px #ffd700;
+}
+
+/* Error Message */
+.error-message {
+  background: rgba(255, 51, 102, 0.2);
+  border-left: 3px solid #ff3366;
+  padding: 10px 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  color: #ff6699;
+  font-size: 13px;
+  animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* Login Button */
+.login-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(90deg, #ff3366, #ff6b3d);
+  border: none;
+  border-radius: 40px;
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+.login-btn:hover::before {
+  left: 100%;
+}
+
+.login-btn:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 25px rgba(255, 51, 102, 0.5);
+}
+
+.login-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.loader {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #fff;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Register Prompt */
+.register-prompt {
+  text-align: center;
+  margin: 25px 0 20px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+}
+
+.switch-btn {
+  background: none;
+  border: none;
+  color: #0ff;
+  font-weight: bold;
+  cursor: pointer;
+  margin-left: 5px;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.switch-btn:hover {
+  color: #ffd700;
+  text-shadow: 0 0 8px #ffd700;
+}
+
+/* Social Login */
+.social-divider {
+  text-align: center;
+  position: relative;
+  margin: 20px 0 15px;
+}
+
+.social-divider span {
+  background: rgba(10, 10, 30, 0.8);
+  padding: 0 15px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 1px;
+}
+
+.social-divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.3), transparent);
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.social-btn {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: rgba(30, 30, 70, 0.6);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  color: #fff;
+}
+
+.social-btn:hover {
+  transform: translateY(-3px);
+}
+
+.social-btn.discord:hover {
+  background: #5865F2;
+  border-color: #5865F2;
+  box-shadow: 0 0 15px #5865F2;
+}
+
+.social-btn.steam:hover {
+  background: #171a21;
+  border-color: #66c0f4;
+  box-shadow: 0 0 15px #66c0f4;
+}
+
+.social-btn.epic:hover {
+  background: #2a2a2a;
+  border-color: #ffffff;
+  box-shadow: 0 0 15px #ffffff;
+}
+
+/* Responsive */
+@media (max-width: 550px) {
+  .login-card {
+    padding: 30px 20px;
+  }
+  
+  .game-title {
+    font-size: 24px;
+  }
+  
+  .login-btn {
+    font-size: 14px;
+    padding: 12px;
+  }
+}
+ 

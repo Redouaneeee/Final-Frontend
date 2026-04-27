@@ -1,0 +1,24 @@
+/* App.css */
+.app {
+  width: 100%;
+  min-height: 100vh;
+  background: #0a0a1a;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a2a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #ff3366, #ff6b3d);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #ff6b3d, #ffd700);
+}

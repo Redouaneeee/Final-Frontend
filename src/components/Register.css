@@ -1,0 +1,442 @@
+/* Register.css */
+.register-container {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 80% 30%, #0a0a2a, #020210);
+  position: relative;
+  overflow: hidden;
+  font-family: 'Poppins', 'Segoe UI', monospace;
+}
+
+.cyber-grid-reg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(255, 51, 102, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 51, 102, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: gridShiftReg 15s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes gridShiftReg {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(-40px, -40px); }
+}
+
+/* Floating Shapes */
+.floating-shapes {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.shape {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  background: linear-gradient(135deg, rgba(255, 51, 102, 0.1), rgba(0, 255, 255, 0.05));
+  border: 1px solid rgba(255, 51, 102, 0.2);
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  animation: floatShape var(--duration) ease-in-out infinite;
+  animation-delay: var(--delay);
+  left: calc(100% * var(--i) / 15);
+  top: 20%;
+  pointer-events: none;
+}
+
+@keyframes floatShape {
+  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+  50% { transform: translateY(-100px) rotate(180deg); opacity: 0.6; }
+}
+
+/* Register Card */
+.register-card {
+  position: relative;
+  width: 520px;
+  max-width: 90%;
+  background: rgba(8, 8, 25, 0.85);
+  backdrop-filter: blur(20px);
+  border-radius: 35px;
+  padding: 35px;
+  border: 1px solid rgba(255, 51, 102, 0.4);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 51, 102, 0.2);
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.register-card:hover {
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 45px rgba(255, 51, 102, 0.3);
+}
+
+/* Step Indicator */
+.step-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.step span {
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  transition: all 0.3s;
+}
+
+.step.active span {
+  background: linear-gradient(135deg, #ff3366, #ff6b3d);
+  border-color: #ffd700;
+  box-shadow: 0 0 20px #ff3366;
+}
+
+.step p {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 1px;
+}
+
+.step.active p {
+  color: #ffd700;
+}
+
+.step-line {
+  width: 80px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 0 15px;
+  transition: all 0.3s;
+}
+
+.step-line.filled {
+  background: linear-gradient(90deg, #ff3366, #ffd700);
+  box-shadow: 0 0 10px #ff3366;
+}
+
+/* Form Step Animation */
+.form-step {
+  animation: slideIn 0.5s ease forwards;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.step-title {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.step-title h2 {
+  font-size: 24px;
+  background: linear-gradient(135deg, #fff, #ff6699);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: 2px;
+}
+
+.step-title p {
+  font-size: 13px;
+  color: rgba(0, 255, 255, 0.7);
+  margin-top: 5px;
+}
+
+/* Input Groups Register */
+.input-group-reg {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.input-group-reg input {
+  width: 100%;
+  padding: 15px 15px;
+  background: rgba(20, 20, 50, 0.6);
+  border: none;
+  border-radius: 15px;
+  font-size: 15px;
+  color: #fff;
+  outline: none;
+  transition: all 0.3s;
+  font-family: inherit;
+}
+
+.input-group-reg label {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+  transition: all 0.3s;
+  font-size: 14px;
+}
+
+.input-group-reg input:focus ~ label,
+.input-group-reg input:valid ~ label {
+  top: -10px;
+  left: 10px;
+  font-size: 11px;
+  color: #ff6699;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 0 8px;
+  border-radius: 20px;
+}
+
+.input-group-reg input:focus {
+  background: rgba(30, 30, 70, 0.8);
+  box-shadow: 0 0 12px rgba(255, 51, 102, 0.3);
+}
+
+.input-border-reg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #ff3366, #ffd700);
+  transition: width 0.3s;
+}
+
+.input-group-reg input:focus ~ .input-border-reg {
+  width: 100%;
+}
+
+.error-text {
+  position: absolute;
+  bottom: -20px;
+  left: 10px;
+  font-size: 11px;
+  color: #ff6699;
+}
+
+/* Password Strength */
+.password-strength {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.strength-bar {
+  width: 60px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.strength-fill {
+  height: 100%;
+  transition: width 0.3s, background 0.3s;
+}
+
+.strength-text {
+  font-size: 10px;
+  font-weight: bold;
+}
+
+/* Password Requirements */
+.password-requirements {
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 12px;
+  padding: 12px 15px;
+  margin: 15px 0 25px;
+}
+
+.password-requirements p {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 8px;
+}
+
+.password-requirements ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+}
+
+.password-requirements li {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.4);
+  transition: all 0.2s;
+}
+
+.password-requirements li.met {
+  color: #00ff88;
+  text-shadow: 0 0 5px #00ff88;
+}
+
+/* Buttons */
+.next-btn, .register-submit {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(90deg, #ff3366, #ff6b3d);
+  border: none;
+  border-radius: 40px;
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-top: 10px;
+}
+
+.next-btn:hover, .register-submit:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 25px #ff3366;
+}
+
+.next-btn span {
+  transition: transform 0.3s;
+}
+
+.next-btn:hover span {
+  transform: translateX(5px);
+}
+
+.button-group {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.back-btn {
+  flex: 1;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 51, 102, 0.5);
+  border-radius: 40px;
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.back-btn:hover {
+  background: rgba(255, 51, 102, 0.2);
+  border-color: #ff3366;
+}
+
+.register-submit {
+  flex: 2;
+  margin-top: 0;
+}
+
+.register-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.loader-reg {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #fff;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spinReg 0.6s linear infinite;
+}
+
+@keyframes spinReg {
+  to { transform: rotate(360deg); }
+}
+
+/* Login Prompt */
+.login-prompt {
+  text-align: center;
+  margin: 25px 0 15px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.switch-link {
+  background: none;
+  border: none;
+  color: #ff6699;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.switch-link:hover {
+  color: #ffd700;
+  text-shadow: 0 0 8px #ffd700;
+}
+
+/* Terms */
+.terms {
+  text-align: center;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.terms a {
+  color: #0ff;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.terms a:hover {
+  color: #ffd700;
+}
+
+/* Responsive */
+@media (max-width: 550px) {
+  .register-card {
+    padding: 25px 20px;
+  }
+  
+  .step-line {
+    width: 40px;
+  }
+  
+  .step-title h2 {
+    font-size: 20px;
+  }
+  
+  .button-group {
+    flex-direction: column;
+  }
+  
+  .register-submit, .back-btn {
+    width: 100%;
+  }
+}
